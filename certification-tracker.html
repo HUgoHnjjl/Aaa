@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CERT TRACKER — H. PORTFOLIO</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #0A0A0F;
+    --surface:  #111118;
+    --surface2: #16161F;
+    --border:   #1E1E2A;
+    --gold:     #C9A84C;
+    --gold-dim: #8A6F32;
+    --text:     #F0EDE8;
+    --muted:    #6B6B7A;
+    --green:    #4CAF82;
+    --red:      #E05555;
+    --blue:     #4A90D9;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── TICKER BAR ── */
+  .ticker-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    overflow: hidden;
+  }
+  .ticker-label {
+    font-size: 10px;
+    letter-spacing: .12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .ticker-scroll {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+  .ticker-inner {
+    display: flex;
+    gap: 48px;
+    animation: scroll 30s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .04em;
+  }
+  .ticker-item .t-name { color: var(--muted); }
+  .ticker-item .t-val  { color: var(--text); }
+  .ticker-item .t-chg.up   { color: var(--green); }
+  .ticker-item .t-chg.down { color: var(--red); }
+  .ticker-item .t-chg.flat { color: var(--muted); }
+
+  @keyframes scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── HEADER ── */
+  .header {
+    padding: 40px 48px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .header-left {}
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: .16em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .main-ticker {
+    font-family: 'DM Serif Display', serif;
+    font-size: 64px;
+    line-height: 1;
+    color: var(--text);
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .main-ticker .direction {
+    font-size: 28px;
+    color: var(--green);
+  }
+  .main-ticker .direction.down { color: var(--red); }
+  .daily-delta {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 2px;
+    background: rgba(76,175,130,.12);
+    color: var(--green);
+    margin-left: 4px;
+  }
+  .daily-delta.neg {
+    background: rgba(224,85,85,.12);
+    color: var(--red);
+  }
+
+  .header-right {
+    text-align: right;
+  }
+  .countdown-big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .countdown-sub {
+    font-size: 10px;
+    letter-spacing: .12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .deadline-date {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ── MAIN GRID ── */
+  .main {
+    padding: 32px 48px;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 32px;
+  }
+
+  /* ── METRIC CARDS ── */
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .metric-card {
+    background: var(--surface);
+    padding: 20px 24px;
+  }
+  .metric-label {
+    font-size: 10px;
+    letter-spacing: .12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .metric-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--text);
+    line-height: 1;
+  }
+  .metric-value.gold  { color: var(--gold); }
+  .metric-value.green { color: var(--green); }
+  .metric-value.red   { color: var(--red); }
+  .metric-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* ── COURSES ── */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: .14em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .module-block {
+    margin-bottom: 28px;
+  }
+  .module-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .module-name {
+    font-size: 10px;
+    letter-spacing: .14em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+  }
+  .module-pct {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .course-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    transition: border-color .15s, background .15s;
+  }
+  .course-row:hover,
+  .course-row.active {
+    border-color: var(--border);
+    background: var(--surface2);
+  }
+  .course-row.active {
+    border-color: var(--gold-dim);
+  }
+
+  .course-name {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .course-status {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: .06em;
+    min-width: 48px;
+    text-align: right;
+  }
+  .course-status.done { color: var(--green); }
+
+  .bar-wrap {
+    flex: 1.8;
+    height: 3px;
+    background: var(--border);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 1px;
+    transition: width .6s cubic-bezier(.4,0,.2,1);
+  }
+  .bar-fill.done-fill { background: var(--green); }
+
+  /* ── INPUT PANEL ── */
+  .input-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+    height: fit-content;
+    position: sticky;
+    top: 24px;
+  }
+  .panel-title {
+    font-size: 10px;
+    letter-spacing: .14em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .input-label {
+    font-size: 10px;
+    letter-spacing: .1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .course-select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    appearance: none;
+    cursor: pointer;
+    outline: none;
+    transition: border-color .15s;
+  }
+  .course-select:focus { border-color: var(--gold-dim); }
+
+  .pct-display {
+    font-family: 'DM Serif Display', serif;
+    font-size: 56px;
+    color: var(--gold);
+    text-align: center;
+    line-height: 1;
+    margin: 16px 0 8px;
+  }
+  .pct-display span { font-size: 24px; color: var(--muted); }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+    outline: none;
+    margin: 12px 0 20px;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--gold);
+    cursor: pointer;
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 8px rgba(201,168,76,.4);
+  }
+  .range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: -16px;
+    margin-bottom: 16px;
+  }
+
+  .note-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    padding: 10px 12px;
+    resize: none;
+    height: 60px;
+    outline: none;
+    margin-bottom: 16px;
+    transition: border-color .15s;
+  }
+  .note-input:focus { border-color: var(--gold-dim); }
+  .note-input::placeholder { color: var(--muted); }
+
+  .btn-log {
+    width: 100%;
+    background: var(--gold);
+    color: var(--bg);
+    border: none;
+    padding: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity .15s, transform .1s;
+  }
+  .btn-log:hover { opacity: .88; }
+  .btn-log:active { transform: scale(.98); }
+
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    right: 48px;
+    background: var(--surface);
+    border: 1px solid var(--gold-dim);
+    color: var(--text);
+    padding: 12px 20px;
+    font-size: 12px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .3s, transform .3s;
+    pointer-events: none;
+    z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ── HISTORY ── */
+  .history-section { margin-top: 0; }
+  .log-entry {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+  }
+  .log-date { color: var(--muted); min-width: 72px; }
+  .log-course {
+    flex: 1;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .log-val {
+    color: var(--gold);
+    font-family: 'DM Serif Display', serif;
+    font-size: 14px;
+    min-width: 40px;
+    text-align: right;
+  }
+  .log-note { color: var(--muted); font-style: italic; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .empty-log {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    padding: 24px 0;
+    font-style: italic;
+  }
+
+  /* ── SPARKLINE ── */
+  .sparkline-wrap { margin-top: 20px; }
+  canvas#spark {
+    width: 100%;
+    height: 60px;
+    display: block;
+  }
+
+  /* ── PACE INDICATOR ── */
+  .pace-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .pace-label { font-size: 11px; color: var(--muted); }
+  .pace-val   { font-size: 12px; font-weight: 600; color: var(--text); }
+  .pace-val.ok   { color: var(--green); }
+  .pace-val.warn { color: var(--gold); }
+  .pace-val.late { color: var(--red); }
+
+  hr.sep {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+
+  @media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; }
+    .header { padding: 24px; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .main { padding: 20px 24px; }
+    .metrics-row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TICKER BAR -->
+<div class="ticker-bar">
+  <div class="ticker-label">LIVE</div>
+  <div class="ticker-scroll">
+    <div class="ticker-inner" id="tickerInner"></div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="eyebrow">Cert Portfolio · Hugo · 2026</div>
+    <div class="main-ticker">
+      <span class="direction" id="mainDirection">▲</span>
+      <span id="mainPct">0.0</span>
+      <sup style="font-size:28px;color:var(--muted)">%</sup>
+      <span class="daily-delta" id="dailyDelta">+0.0% today</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="countdown-big" id="countdownDays">37</div>
+    <div class="countdown-sub">Days remaining</div>
+    <div class="deadline-date" id="deadlineStr"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="left-col">
+
+    <!-- METRICS -->
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-label">Pace Required</div>
+        <div class="metric-value" id="paceReq">—</div>
+        <div class="metric-sub">%/day to finish on time</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Avg Daily Gain</div>
+        <div class="metric-value gold" id="avgGain">—</div>
+        <div class="metric-sub">over logged days</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">ETA at Current Pace</div>
+        <div class="metric-value" id="etaDays">—</div>
+        <div class="metric-sub" id="etaSub">days to completion</div>
+      </div>
+    </div>
+
+    <!-- COURSES -->
+    <div class="section-label">Course Progress</div>
+
+    <!-- MODULE 1 -->
+    <div class="module-block">
+      <div class="module-header">
+        <div class="module-name">Module 1 — UIUC</div>
+        <div class="module-pct" id="m1pct">0%</div>
+      </div>
+      <div class="course-row" id="row-0" onclick="selectCourse(0)">
+        <div class="course-name">M&A Specialization</div>
+        <div class="bar-wrap"><div class="bar-fill" id="bar-0" style="width:0%"></div></div>
+        <div class="course-status" id="status-0">0%</div>
+      </div>
+      <div class="course-row" id="row-1" onclick="selectCourse(1)">
+        <div class="course-name">Investment Banking</div>
+        <div class="bar-wrap"><div class="bar-fill" id="bar-1" style="width:0%"></div></div>
+        <div class="course-status" id="status-1">0%</div>
+      </div>
+      <div class="course-row" id="row-2" onclick="selectCourse(2)">
+        <div class="course-name">Advanced Financial Modeling</div>
+        <div class="bar-wrap"><div class="bar-fill" id="bar-2" style="width:0%"></div></div>
+        <div class="course-status" id="status-2">0%</div>
+      </div>
+    </div>
+
+    <!-- MODULE 2 -->
+    <div class="module-block">
+      <div class="module-header">
+        <div class="module-name">Module 2 — Bocconi</div>
+        <div class="module-pct" id="m2pct">0%</div>
+      </div>
+      <div class="course-row" id="row-3" onclick="selectCourse(3)">
+        <div class="course-name">Private Equity</div>
+        <div class="bar-wrap"><div class="bar-fill" id="bar-3" style="width:0%"></div></div>
+        <div class="course-status" id="status-3">0%</div>
+      </div>
+    </div>
+
+    <!-- MODULE 3 -->
+    <div class="module-block">
+      <div class="module-header">
+        <div class="module-name">Module 3 — Bocconi</div>
+        <div class="module-pct" id="m3pct">0%</div>
+      </div>
+      <div class="course-row" id="row-4" onclick="selectCourse(4)">
+        <div class="course-name">Venture Capital</div>
+        <div class="bar-wrap"><div class="bar-fill" id="bar-4" style="width:0%"></div></div>
+        <div class="course-status" id="status-4">0%</div>
+      </div>
+    </div>
+
+    <!-- PACE STATUS -->
+    <hr class="sep">
+    <div class="section-label">Pace Analysis</div>
+    <div class="pace-row">
+      <span class="pace-label">Required daily gain</span>
+      <span class="pace-val" id="paceStatus2">—</span>
+    </div>
+    <div class="pace-row">
+      <span class="pace-label">Your 7-day average</span>
+      <span class="pace-val ok" id="avg7d">—</span>
+    </div>
+    <div class="pace-row">
+      <span class="pace-label">Status</span>
+      <span class="pace-val" id="paceFlag">—</span>
+    </div>
+
+    <!-- HISTORY -->
+    <hr class="sep">
+    <div class="section-label">Activity Log</div>
+    <div class="history-section" id="historyList"></div>
+
+    <!-- SPARKLINE -->
+    <div class="sparkline-wrap">
+      <div class="section-label" style="margin-top:20px">Portfolio Trajectory</div>
+      <canvas id="spark" height="60"></canvas>
+    </div>
+
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-col">
+    <div class="input-panel">
+      <div class="panel-title">— Log Today's Progress</div>
+
+      <label class="input-label">Select Course</label>
+      <select class="course-select" id="courseSelect" onchange="syncSelect()">
+        <option value="0">M&A Specialization</option>
+        <option value="1">Investment Banking</option>
+        <option value="2">Advanced Financial Modeling</option>
+        <option value="3">Private Equity</option>
+        <option value="4">Venture Capital</option>
+      </select>
+
+      <label class="input-label">Completion</label>
+      <div class="pct-display" id="pctDisplay">0<span>%</span></div>
+      <input type="range" id="pctSlider" min="0" max="100" value="0" oninput="updateSlider()">
+      <div class="range-labels"><span>0%</span><span>50%</span><span>100%</span></div>
+
+      <label class="input-label">Note (optional)</label>
+      <textarea class="note-input" id="noteInput" placeholder="e.g. DCF section done, started LBO…"></textarea>
+
+      <button class="btn-log" onclick="logProgress()">— Submit Entry —</button>
+
+      <hr class="sep" style="margin: 20px 0 16px;">
+
+      <div class="section-label" style="margin-bottom:12px;">Quick Stats</div>
+      <div style="display:flex;flex-direction:column;gap:8px;" id="quickStats"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const COURSES = [
+  { name: 'M&A Specialization',        module: 1, weight: 1 },
+  { name: 'Investment Banking',         module: 1, weight: 1 },
+  { name: 'Advanced Financial Modeling',module: 1, weight: 1 },
+  { name: 'Private Equity',             module: 2, weight: 1 },
+  { name: 'Venture Capital',            module: 3, weight: 1 },
+];
+const TOTAL_DAYS = 37;
+const START_DATE = new Date();
+START_DATE.setHours(0,0,0,0);
+
+function load() {
+  return JSON.parse(localStorage.getItem('ct_data') || '{"pcts":[0,0,0,0,0],"logs":[],"startDate":null}');
+}
+function save(d) {
+  localStorage.setItem('ct_data', JSON.stringify(d));
+}
+
+let state = load();
+if (!state.startDate) {
+  state.startDate = START_DATE.toISOString();
+  save(state);
+}
+
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+const startDate = () => new Date(state.startDate);
+const deadlineDate = () => {
+  const d = startDate();
+  d.setDate(d.getDate() + TOTAL_DAYS);
+  return d;
+};
+const daysLeft = () => {
+  const now = new Date(); now.setHours(0,0,0,0);
+  const diff = Math.ceil((deadlineDate() - now) / 86400000);
+  return Math.max(0, diff);
+};
+const globalPct = () => {
+  const s = state.pcts.reduce((a, b) => a + b, 0);
+  return +(s / COURSES.length).toFixed(1);
+};
+const todayStr = () => new Date().toISOString().slice(0, 10);
+const fmtDate = (s) => {
+  const d = new Date(s);
+  return d.toLocaleDateString('fr-FR', { day:'2-digit', month:'short' });
+};
+
+function todayDelta() {
+  const today = todayStr();
+  const logs = state.logs.filter(l => l.date === today);
+  if (!logs.length) return 0;
+  // net delta from global pct today
+  const changes = {};
+  for (const l of logs) {
+    changes[l.course] = l.pct;
+  }
+  return 0; // computed differently below via session
+}
+
+// ── RENDER ───────────────────────────────────────────────────────────────────
+function render() {
+  const gPct = globalPct();
+
+  // Main ticker
+  document.getElementById('mainPct').textContent = gPct.toFixed(1);
+  const dir = document.getElementById('mainDirection');
+  dir.className = 'direction';
+  dir.textContent = '▲';
+
+  // Daily delta — sum of today's log entries vs yesterday's equivalent
+  const today = todayStr();
+  const todayLogs = state.logs.filter(l => l.date === today);
+  let todayNet = 0;
+  if (todayLogs.length) {
+    // reconstruct pcts before today
+    const pctsBefore = [0,0,0,0,0];
+    const prevLogs = state.logs.filter(l => l.date < today);
+    for (const l of prevLogs) pctsBefore[l.course] = l.pct;
+    for (const l of todayLogs) {
+      todayNet += (l.pct - pctsBefore[l.course]) / COURSES.length;
+    }
+    todayNet = +todayNet.toFixed(1);
+  }
+  const deltaEl = document.getElementById('dailyDelta');
+  if (todayNet >= 0) {
+    deltaEl.textContent = '+' + todayNet.toFixed(1) + '% today';
+    deltaEl.className = 'daily-delta';
+  } else {
+    deltaEl.textContent = todayNet.toFixed(1) + '% today';
+    deltaEl.className = 'daily-delta neg';
+  }
+
+  // Countdown
+  const dl = daysLeft();
+  document.getElementById('countdownDays').textContent = dl;
+  document.getElementById('deadlineStr').textContent =
+    'Deadline ' + deadlineDate().toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' });
+
+  // Bars & statuses
+  for (let i = 0; i < COURSES.length; i++) {
+    const p = state.pcts[i];
+    document.getElementById('bar-' + i).style.width = p + '%';
+    document.getElementById('bar-' + i).className = 'bar-fill' + (p >= 100 ? ' done-fill' : '');
+    const st = document.getElementById('status-' + i);
+    st.textContent = p + '%';
+    st.className = 'course-status' + (p >= 100 ? ' done' : '');
+  }
+
+  // Module pcts
+  const m1 = (state.pcts[0] + state.pcts[1] + state.pcts[2]) / 3;
+  const m2 = state.pcts[3];
+  const m3 = state.pcts[4];
+  document.getElementById('m1pct').textContent = m1.toFixed(1) + '%';
+  document.getElementById('m2pct').textContent = m2.toFixed(1) + '%';
+  document.getElementById('m3pct').textContent = m3.toFixed(1) + '%';
+
+  // Metrics
+  const remaining = 100 - gPct;
+  const req = dl > 0 ? +(remaining / dl).toFixed(2) : 0;
+  document.getElementById('paceReq').textContent = req.toFixed(2) + '%';
+
+  const logDays = [...new Set(state.logs.map(l => l.date))];
+  let avgGain = 0;
+  if (logDays.length > 1) {
+    avgGain = +(gPct / logDays.length).toFixed(2);
+  } else if (logDays.length === 1) {
+    avgGain = +gPct.toFixed(2);
+  }
+  document.getElementById('avgGain').textContent = avgGain > 0 ? avgGain + '%' : '—';
+
+  let etaText = '—';
+  let etaSub = 'days to completion';
+  if (avgGain > 0) {
+    const daysNeeded = Math.ceil(remaining / avgGain);
+    etaText = daysNeeded;
+    if (daysNeeded <= dl) {
+      document.getElementById('etaDays').className = 'metric-value green';
+    } else {
+      document.getElementById('etaDays').className = 'metric-value red';
+      etaSub = 'days needed (over budget)';
+    }
+  }
+  document.getElementById('etaDays').textContent = etaText;
+  document.getElementById('etaSub').textContent = etaSub;
+
+  // Pace analysis
+  document.getElementById('paceStatus2').textContent = req.toFixed(2) + '%/day';
+
+  const logs7 = state.logs.filter(l => {
+    const d = new Date(l.date);
+    const cutoff = new Date(); cutoff.setDate(cutoff.getDate() - 7);
+    return d >= cutoff;
+  });
+  const days7 = [...new Set(logs7.map(l => l.date))].length;
+  const avg7 = days7 > 0 ? +(gPct / Math.max(logDays.length, 1)).toFixed(2) : 0;
+  const avg7El = document.getElementById('avg7d');
+  avg7El.textContent = avg7 > 0 ? avg7 + '%/day' : '—';
+
+  const flagEl = document.getElementById('paceFlag');
+  if (avg7 === 0) {
+    flagEl.textContent = 'No data yet';
+    flagEl.className = 'pace-val';
+  } else if (avg7 >= req) {
+    flagEl.textContent = '▲ ON TRACK';
+    flagEl.className = 'pace-val ok';
+  } else if (avg7 >= req * 0.75) {
+    flagEl.textContent = '⚠ SLIGHTLY BEHIND';
+    flagEl.className = 'pace-val warn';
+  } else {
+    flagEl.textContent = '▼ BEHIND PACE';
+    flagEl.className = 'pace-val late';
+  }
+
+  // History
+  renderHistory();
+
+  // Sparkline
+  renderSparkline();
+
+  // Quick stats panel
+  renderQuickStats();
+
+  // Ticker
+  renderTicker();
+}
+
+function renderHistory() {
+  const el = document.getElementById('historyList');
+  if (!state.logs.length) {
+    el.innerHTML = '<div class="empty-log">No entries yet — log your first session.</div>';
+    return;
+  }
+  const sorted = [...state.logs].reverse().slice(0, 15);
+  el.innerHTML = sorted.map(l => `
+    <div class="log-entry">
+      <span class="log-date">${fmtDate(l.date)}</span>
+      <span class="log-course">${COURSES[l.course].name.split(' ')[0]}</span>
+      <span class="log-val">${l.pct}%</span>
+      ${l.note ? `<span class="log-note">${l.note}</span>` : ''}
+    </div>
+  `).join('');
+}
+
+function renderSparkline() {
+  const canvas = document.getElementById('spark');
+  const ctx = canvas.getContext('2d');
+  canvas.width = canvas.offsetWidth * window.devicePixelRatio || 600;
+  canvas.height = 60 * window.devicePixelRatio;
+  ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  const W = canvas.offsetWidth || 600, H = 60;
+
+  // build global pct over time from logs
+  const byDate = {};
+  const sorted = [...state.logs].sort((a,b) => a.date.localeCompare(b.date));
+  const running = [0,0,0,0,0];
+  for (const l of sorted) {
+    running[l.course] = l.pct;
+    byDate[l.date] = +(running.reduce((a,b)=>a+b,0) / COURSES.length).toFixed(2);
+  }
+  const points = Object.entries(byDate);
+  if (points.length < 2) {
+    ctx.fillStyle = '#6B6B7A';
+    ctx.font = '11px Inter';
+    ctx.fillText('Log more days to see trajectory', 16, 30);
+    return;
+  }
+
+  const vals = points.map(p => p[1]);
+  const minV = 0, maxV = 100;
+
+  ctx.clearRect(0, 0, W, H);
+  const pad = 8;
+  const xScale = (W - pad*2) / (points.length - 1);
+
+  // gradient fill
+  const grad = ctx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, 'rgba(201,168,76,0.2)');
+  grad.addColorStop(1, 'rgba(201,168,76,0)');
+
+  ctx.beginPath();
+  vals.forEach((v, i) => {
+    const x = pad + i * xScale;
+    const y = H - pad - (v - minV) / (maxV - minV) * (H - pad*2);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  const lastX = pad + (vals.length-1) * xScale;
+  const lastY = H - pad - (vals[vals.length-1] - minV) / (maxV - minV) * (H - pad*2);
+  ctx.lineTo(lastX, H - pad);
+  ctx.lineTo(pad, H - pad);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // line
+  ctx.beginPath();
+  vals.forEach((v, i) => {
+    const x = pad + i * xScale;
+    const y = H - pad - (v - minV) / (maxV - minV) * (H - pad*2);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = '#C9A84C';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // last dot
+  ctx.beginPath();
+  ctx.arc(lastX, lastY, 3, 0, Math.PI*2);
+  ctx.fillStyle = '#C9A84C';
+  ctx.fill();
+}
+
+function renderQuickStats() {
+  const el = document.getElementById('quickStats');
+  const rows = COURSES.map((c, i) => {
+    const p = state.pcts[i];
+    const done = p >= 100;
+    return `<div style="display:flex;justify-content:space-between;font-size:11px;padding:6px 0;border-bottom:1px solid var(--border);">
+      <span style="color:${done?'var(--green)':'var(--muted)'}">${c.name.split(' ').slice(0,2).join(' ')}</span>
+      <span style="color:${done?'var(--green)':p>50?'var(--gold)':'var(--text)'};font-weight:600">${p}%</span>
+    </div>`;
+  }).join('');
+  el.innerHTML = rows;
+}
+
+function renderTicker() {
+  const gPct = globalPct();
+  const dl = daysLeft();
+  const items = [
+    { name: 'CERT/PORT', val: gPct.toFixed(1) + '%', chg: '+ON TRACK', cls: 'up' },
+    { name: 'MA.UIUC',  val: state.pcts[0] + '%', chg: state.pcts[0] > 0 ? '▲' : '—', cls: state.pcts[0] > 0 ? 'up' : 'flat' },
+    { name: 'IB.UIUC',  val: state.pcts[1] + '%', chg: state.pcts[1] > 0 ? '▲' : '—', cls: state.pcts[1] > 0 ? 'up' : 'flat' },
+    { name: 'PE.BOC',   val: state.pcts[3] + '%', chg: state.pcts[3] > 0 ? '▲' : '—', cls: state.pcts[3] > 0 ? 'up' : 'flat' },
+    { name: 'VC.BOC',   val: state.pcts[4] + '%', chg: state.pcts[4] > 0 ? '▲' : '—', cls: state.pcts[4] > 0 ? 'up' : 'flat' },
+    { name: 'DAYS.LEFT', val: dl, chg: dl > 10 ? 'OK' : 'URGENT', cls: dl > 10 ? 'up' : 'down' },
+  ];
+  const double = [...items, ...items];
+  const el = document.getElementById('tickerInner');
+  el.innerHTML = double.map(it => `
+    <div class="ticker-item">
+      <span class="t-name">${it.name}</span>
+      <span class="t-val">${it.val}</span>
+      <span class="t-chg ${it.cls}">${it.chg}</span>
+    </div>
+  `).join('');
+}
+
+// ── INTERACTIONS ─────────────────────────────────────────────────────────────
+let selectedCourse = 0;
+
+function selectCourse(i) {
+  selectedCourse = i;
+  document.getElementById('courseSelect').value = i;
+  // set slider to current pct
+  document.getElementById('pctSlider').value = state.pcts[i];
+  document.getElementById('pctDisplay').innerHTML = state.pcts[i] + '<span>%</span>';
+  document.querySelectorAll('.course-row').forEach((r, idx) => {
+    r.classList.toggle('active', idx === i);
+  });
+}
+
+function syncSelect() {
+  const i = +document.getElementById('courseSelect').value;
+  selectCourse(i);
+}
+
+function updateSlider() {
+  const v = +document.getElementById('pctSlider').value;
+  document.getElementById('pctDisplay').innerHTML = v + '<span>%</span>';
+}
+
+function logProgress() {
+  const courseIdx = +document.getElementById('courseSelect').value;
+  const pct = +document.getElementById('pctSlider').value;
+  const note = document.getElementById('noteInput').value.trim();
+
+  // Update pct (can only go up or explicit reset)
+  state.pcts[courseIdx] = pct;
+
+  // Log entry
+  state.logs.push({
+    date: todayStr(),
+    course: courseIdx,
+    pct,
+    note,
+    ts: Date.now(),
+  });
+
+  save(state);
+  document.getElementById('noteInput').value = '';
+  showToast('✓ Entry logged — ' + COURSES[courseIdx].name.split(' ')[0] + ' → ' + pct + '%');
+  render();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── INIT ─────────────────────────────────────────────────────────────────────
+selectCourse(0);
+render();
+window.addEventListener('resize', renderSparkline);
+</script>
+</body>
+</html>
